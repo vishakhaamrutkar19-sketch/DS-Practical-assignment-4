@@ -1,0 +1,436 @@
+E-Commerce Product Catalog & Inventory System
+Name: ALIASGAR Roll No: 12
+Division: 4 Batch: 1
+Problem Statement
+An online shopping platform requires a system to efficiently manage its product catalog and inventory. The
+system should allow administrators to add new products, update product details, remove discontinued products,
+and display all available products. Since the product catalog changes frequently, the system should use Linked
+Lists to support dynamic insertion and deletion of product records. Each product should be identified by a unique
+Product ID, enabling fast retrieval using a Hash Table. When multiple Product IDs generate the same hash
+value, the system should implement suitable collision resolution techniques such as Chaining or Open
+Addressing to ensure efficient product lookup.
+This solution uses a singly Linked List for storing all products and a Hash Table (size 10) with Chaining for fast
+lookup by Product ID. Removal is done from both structures.
+Source Code
+program4.cpp
+};
+Product* head = NULL;
+1 #include <iostream>
+2 #include <string>
+3 #include <limits>
+4 using namespace std;
+5
+6 struct Product
+7 {
+8 int id;
+9 string name;
+10 float price;
+11 int quantity;
+12
+13 14 15 16
+17 18
+19 20 21
+22 23 24 {
+25 26 }
+27
+28 29 30 {
+31 32
+33 34 35
+36 37
+38 39 Product* next; // Linked List pointer
+Product* hashNext; // Hash Table pointer
+const int SIZE = 10;
+Product* hashTable[SIZE] = {NULL};
+// Hash Function
+int hashFunction(int id)
+return id % SIZE;
+// Add New Product
+void addProduct()
+Product* p = new Product;
+cout << "Enter Product ID: ";
+cin >> p->id;
+int index = hashFunction(p->id);
+// Check for duplicate Product ID
+Product* temp = hashTable[index];
+temp = temp->hashNext;
+cin.ignore(numeric_limits<streamsize>::max(),
+cout << "Enter Product Name: ";
+getline(cin, p->name);
+cout << "Enter Product Price: ";
+cin >> p->price;
+cout << "Enter Available Quantity: ";
+cin >> p->quantity;
+// Insert into Linked List
+p->next = head;
+head = p;
+// Insert into Hash Table using Chaining
+p->hashNext = hashTable[index];
+hashTable[index] = p;
+cout << "Product added successfully!\n";
+'\n');
+40
+41 while (temp != NULL)
+42 {
+43 if (temp->id == p->id)
+44 {
+45 46 47 cout << "Product ID already exists!\n";
+delete p;
+return;
+48 }
+49
+50 51 }
+52
+53 54
+55 56 57
+58 59 60
+61 62 63
+64 65 66 67
+68 69 70 71
+72 73 }
+74
+75 76 // Search Product
+void searchProduct()
+77 {
+78 int id;
+79
+80 81 cout << "Enter Product ID to search: ";
+cin >> id;
+82
+83 84 int index = hashFunction(id);
+Product* temp = hashTable[index];
+85
+86 while (temp != NULL)
+87 {
+88 if (temp->id == id)
+89 {
+90 91 92 93 94 95 cout << "\nProduct Found!\n";
+cout << "Product ID: " << temp->id << endl;
+cout << "Product Name: " << temp->name << endl;
+cout << "Price: " << temp->price << endl;
+cout << "Quantity: " << temp->quantity << endl;
+return;
+96 }
+97
+98 99 }
+100
+101 102 }
+103
+104 temp = temp->hashNext;
+cout << "Product not found!\n";
+// Update Product
+temp = temp->hashNext;
+105 void updateProduct()
+106 {
+107 int id;
+108
+109 110 cout << "Enter Product ID to update: ";
+cin >> id;
+111
+112 113 int index = hashFunction(id);
+Product* temp = hashTable[index];
+114
+115 while (temp != NULL)
+116 {
+117 if (temp->id == id)
+118 {
+119 cin.ignore(numeric_limits<streamsize>::max(),
+120
+121 122 cout << "Enter New Product Name: ";
+getline(cin, temp->name);
+123
+124 125 cout << "Enter New Price: ";
+cin >> temp->price;
+126
+127 128 cout << "Enter New Quantity: ";
+cin >> temp->quantity;
+129
+130 cout << "Product updated successfully!\n";
+131 return;
+132 }
+133
+134 135 }
+136
+137 138 }
+139
+140 141 142 {
+143 144
+145 146 147
+148 149 150 151
+152 153 {
+154 155 156 }
+157
+158 159 {
+160 161 162 }
+163
+164 165 166 167 168 169
+'\n');
+cout << "Product not found!\n";
+// Remove Product
+void removeProduct()
+int id;
+cout << "Enter Product ID to remove: ";
+cin >> id;
+// Find product in the Linked List
+Product* current = head;
+Product* previous = NULL;
+while (current != NULL && current->id != id)
+previous = current;
+current = current->next;
+if (current == NULL)
+cout << "Product not found!\n";
+return;
+// Remove from Linked List
+if (previous == NULL)
+head = current->next;
+else
+previous->next = current->next;
+170 171 172 173 174
+175 176 {
+177 178 179 }
+180
+181 182 {
+183 184 185 186 187 }
+188
+189 190
+191 192 }
+193
+194 195 196 {
+197 198
+199 200 {
+201 202 203 }
+204
+205 206
+207 208 {
+209 210 211 212 213
+214 215 }
+216 }
+217
+218 219 220 {
+221 222
+223 224 {
+225 226 227 228 229 230 231 232
+233 234 // Main Function
+int main()
+int choice;
+do
+// Remove from Hash Table
+int index = hashFunction(id);
+Product* hCurrent = hashTable[index];
+Product* hPrevious = NULL;
+while (hCurrent != NULL && hCurrent->id != id)
+hPrevious = hCurrent;
+hCurrent = hCurrent->hashNext;
+if (hCurrent != NULL)
+if (hPrevious == NULL)
+hashTable[index] = hCurrent->hashNext;
+else
+hPrevious->hashNext = hCurrent->hashNext;
+delete current;
+cout << "Product removed successfully!\n";
+// Display All Products
+void displayProducts()
+Product* temp = head;
+if (temp == NULL)
+cout << "No products available.\n";
+return;
+cout << "\n--- All Products ---\n";
+while (temp != NULL)
+cout << "\nProduct ID: " << temp->id << endl;
+cout << "Product Name: " << temp->name << endl;
+cout << "Price: " << temp->price << endl;
+cout << "Quantity: " << temp->quantity << endl;
+temp = temp->next;
+cout << "\n--- E-Commerce Inventory System ---\n";
+cout << "1. Add Product\n";
+cout << "2. Search Product\n";
+cout << "3. Update Product\n";
+cout << "4. Remove Product\n";
+cout << "5. Display All Products\n";
+cout << "6. Exit\n";
+cout << "Enter your choice: ";
+cin >> choice;
+235
+236 238 239 240 241
+237 {
+242 243 244 245
+246 247 248 249
+250 251 252 253
+254 255 256 257
+258 259 260 261
+262 263 265
+266 267
+268 269 }
+264 }
+} while (choice != 6);
+return 0;
+switch (choice)
+case 1:
+addProduct();
+break;
+case 2:
+searchProduct();
+break;
+case 3:
+updateProduct();
+break;
+case 4:
+removeProduct();
+break;
+case 5:
+displayProducts();
+break;
+case 6:
+break;
+cout << "Exiting program...\n";
+default:
+cout << "Invalid choice!\n";
+Output (Sample Run)
+Test inputs: add products 101, 111 and 205; try duplicate ID 101; search 111; update 205; remove 111; search
+111 again (not found); display all; exit. IDs 101 and 111 both hash to index 1 (id % 10), which demonstrates a
+collision handled by chaining.
+TERMINAL
+PS C:\> g++ program4.cpp -o program4
+PS C:\> .\program4.exe
+--- E-Commerce Inventory System ---
+1. Add Product
+2. Search Product
+3. Update Product
+4. Remove Product
+5. Display All Products
+6. Exit
+Enter your choice: 1
+Enter Product ID: 101
+Enter Product Name: Laptop
+Enter Product Price: 55000.5
+Enter Available Quantity: 10
+Product added successfully!
+--- E-Commerce Inventory System ---
+1. Add Product
+TERMINAL
+2. Search Product
+3. Update Product
+4. Remove Product
+5. Display All Products
+6. Exit
+Enter your choice: 1
+Enter Product ID: 111
+Enter Product Name: Wireless Mouse
+Enter Product Price: 499.99
+Enter Available Quantity: 50
+Product added successfully!
+--- E-Commerce Inventory System ---
+1. Add Product
+2. Search Product
+3. Update Product
+4. Remove Product
+5. Display All Products
+6. Exit
+Enter your choice: 1
+Enter Product ID: 205
+Enter Product Name: Keyboard
+Enter Product Price: 1299
+Enter Available Quantity: 25
+Product added successfully!
+--- E-Commerce Inventory System ---
+1. Add Product
+2. Search Product
+3. Update Product
+4. Remove Product
+5. Display All Products
+6. Exit
+Enter your choice: 1
+Enter Product ID: 101
+Product ID already exists!
+--- E-Commerce Inventory System ---
+1. Add Product
+2. Search Product
+3. Update Product
+4. Remove Product
+5. Display All Products
+6. Exit
+Enter your choice: 2
+Enter Product ID to search: 111
+Product Found!
+Product ID: 111
+Product Name: Wireless Mouse
+Price: 499.99
+Quantity: 50
+--- E-Commerce Inventory System ---
+TERMINAL
+1. Add Product
+2. Search Product
+3. Update Product
+4. Remove Product
+5. Display All Products
+6. Exit
+Enter your choice: 3
+Enter Product ID to update: 205
+Enter New Product Name: Mechanical Keyboard
+Enter New Price: 2499
+Enter New Quantity: 20
+Product updated successfully!
+--- E-Commerce Inventory System ---
+1. Add Product
+2. Search Product
+3. Update Product
+4. Remove Product
+5. Display All Products
+6. Exit
+Enter your choice: 4
+Enter Product ID to remove: 111
+Product removed successfully!
+--- E-Commerce Inventory System ---
+1. Add Product
+2. Search Product
+3. Update Product
+4. Remove Product
+5. Display All Products
+6. Exit
+Enter your choice: 2
+Enter Product ID to search: 111
+Product not found!
+--- E-Commerce Inventory System ---
+1. Add Product
+2. Search Product
+3. Update Product
+4. Remove Product
+5. Display All Products
+6. Exit
+Enter your choice: 5
+--- All Products ---
+Product ID: 205
+Product Name: Mechanical Keyboard
+Price: 2499
+Quantity: 20
+Product ID: 101
+Product Name: Laptop
+Price: 55000.5
+TERMINAL
+Quantity: 10
+--- E-Commerce Inventory System ---
+1. Add Product
+2. Search Product
+3. Update Product
+4. Remove Product
+5. Display All Products
+6. Exit
+Enter your choice: 6
+Exiting program...
+Data Structure Layout
+Hash Table (Chaining) after adding 101, 111, 205
+index 1 : [111 Wireless Mouse] -> [101 Laptop] -> NULL index 5 : [205 Keyboard] -> NULL
+Linked List (new product inserted at head)
+head -> [205 Keyboard] -> [111 Wireless Mouse] -> [101 Laptop] -> NULL
+After removing product 111 (unlinked from both structures)
+index 1 : [101 Laptop] -> NULL
+index 5 : [205 Mechanical Keyboard] -> NULL
+head -> [205 Mechanical Keyboard] -> [101 Laptop] -> NULL
+(collision handled by chain)
+Explanation
+addProduct() checks the hash chain for a duplicate ID, then inserts the new node at the head of the linked list
+and of its hash chain.
+searchProduct() and updateProduct() compute id % 10 and walk only that chain, so lookup is faster than
+scanning the whole list.
+removeProduct() finds the node in the linked list and unlinks it, then unlinks it from its hash chain too, and finally
+frees the memory with delete.
+displayProducts() traverses the linked list from head to NULL, so the newest product is shown first.
